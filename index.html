@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy Exam</title>
+<style>
+body{font-family:sans-serif;background:#fff7e6;margin:0;text-align:center}
+h1{background:#ff7a00;color:#fff;padding:18px;margin:0}
+.box{background:#fff;margin:15px;padding:18px;border-radius:25px;box-shadow:0 3px 10px #ddd}
+.btn{border:0;color:#fff;font-size:17px;font-weight:bold;margin:8px}
+.round{width:110px;height:110px;border-radius:50%;background:#009688}
+.square{width:110px;height:110px;border-radius:18px;background:#3f51b5}
+.rect{width:200px;height:60px;border-radius:30px;background:#e91e63}
+input,select{width:85%;padding:13px;margin:7px;border:2px solid #ffb74d;border-radius:15px;font-size:16px}
+table{margin:auto;border-collapse:collapse}td,th{border:1px solid #ccc;padding:9px}
+</style></head><body>
+<h1>🎓 Easy Exam</h1>
+<p>ધોરણ 10 અને 12 | જવાબો સાથે ફોટા | ફક્ત ₹5,100</p>
+
+<div class="box"><h2>વાલી Login</h2>
+<input id="pid" placeholder="વાલી ID / Mobile Number">
+<input id="pname" placeholder="વાલીનું નામ"><br>
+<button class="btn rect" onclick="login()">Login કરો</button>
+<p id="welcome"></p></div>
+
+<div class="box"><h2>Faculty પસંદ કરો</h2>
+<button class="btn round" onclick="show('Commerce')">Commerce</button>
+<button class="btn square" onclick="show('Science')">Science</button>
+<p id="faculty"></p><div id="subjects"></div></div>
+
+<div class="box"><h2>વિદ્યાર્થીનું Form</h2>
+<input id="sname" placeholder="વિદ્યાર્થીનું નામ">
+<input id="smobile" placeholder="Mobile Number">
+<select id="std"><option>ધોરણ 10</option><option>ધોરણ 12</option></select>
+<select id="fac"><option>Commerce</option><option>Science</option></select>
+<input id="school" placeholder="શાળાનું નામ">
+<input id="ref" placeholder="Refer કરનાર વાલી ID"><br>
+<button class="btn rect" onclick="saveStudent()">Form Submit</button>
+<p id="msg"></p></div>
+
+<div class="box"><h2>3 Level Refer Income</h2>
+<table>
+<tr><th>Level</th><th>ટકા</th><th>રકમ</th><th>વિદ્યાર્થી</th></tr>
+<tr><td>Level 1</td><td>20%</td><td>₹1,020</td><td><input id="l1" type="number" value="0" style="width:60px"></td></tr>
+<tr><td>Level 2</td><td>10%</td><td>₹510</td><td><input id="l2" type="number" value="0" style="width:60px"></td></tr>
+<tr><td>Level 3</td><td>20%</td><td>₹1,020</td><td><input id="l3" type="number" value="0" style="width:60px"></td></tr>
+</table><p>Admin 10% અને TDS 2% કપાશે</p>
+<button class="btn round" style="background:#2e7d32" onclick="income()">💰 Total Income</button>
+<h3 id="total"></h3></div>
+
+<p>નોંધ: આ practice paper છે, બોર્ડમાં 100% આ જ આવશે એની ગેરંટી નથી.</p>
+<script>
+let subjects={Commerce:["Account","Statistics","વાણિજ્ય વ્યવસ્થા","અર્થશાસ્ત્ર","ગુજરાતી","English","Hindi"],
+Science:["Physics","Chemistry","Biology","Maths","ગુજરાતી","English"]};
+function login(){let id=pid.value;welcome.innerText=id?"સ્વાગત છે "+pname.value+" | ID: "+id+" | Refer Link: easy-exam.web.app/?ref="+id:"ID નાખો સર";}
+function show(f){faculty.innerText=f+" ના વિષયો";subjectsEl=document.getElementById('subjects');
+subjectsEl.innerHTML=subjects[f].map(s=>'<button class="btn square" onclick="alert(\''+s+' ના 15 ફોટા payment પછી ખૂલશે\')">'+s+'</button>').join('');}
+function saveStudent(){msg.innerText=sname.value?"✅ "+sname.value+" નું form મળી ગયું.":"વિદ્યાર્થીનું નામ નાખો";}
+function income(){let g=l1.value*1020+l2.value*510+l3.value*1020;
+total.innerHTML="કુલ Income: ₹"+g+"<br>Admin+TDS પછી મળશે: ₹"+(g*0.88);}
+</script></body></html>
